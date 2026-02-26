@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Project Falcon</title>
+</head>
+<body>
+  <h1>Project Falcon – Fintech Platform</h1>
+  <button onclick="pay()">Make Test Payment</button>
+  <pre id="result"></pre>
+
+  <script>
+    async function pay() {
+      const res = await fetch("/api/pay", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({amount:100})
+      });
+      const data = await res.json();
+      document.getElementById("result").innerText = JSON.stringify(data,null,2);
+    }
+  </script>
+</body>
+</html>
